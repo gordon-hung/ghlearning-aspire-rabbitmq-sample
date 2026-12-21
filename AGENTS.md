@@ -1,4 +1,4 @@
-# AGENTS.md
+﻿# AGENTS.md
 
 Instructions for AI coding agents (Codex, Claude Code, GitHub Copilot, Cursor and similar tools) working in **ghlearning-aspire-rabbitmq-sample**.
 
@@ -52,4 +52,5 @@ CI runs on GitHub Actions: `.github/workflows/codecov.yml`, `.github/workflows/d
 - Handlers and repository implementations are `internal`; test projects see them through `InternalsVisibleTo` (plus `DynamicProxyGenAssembly2` for NSubstitute).
 - RabbitMQ.Client 7 is fully asynchronous: use `CreateChannelAsync`, `BasicPublishAsync`, `QueueDeclareAsync`, `QueueBindAsync`, `BasicConsumeAsync` and `AsyncEventingBasicConsumer.ReceivedAsync`. The synchronous v6 API (`CreateModel`, `EventingBasicConsumer`) no longer exists.
 - New consumers derive from `RabbitMqConsumerBackgroundService` and override `ExchangeName`, `QueueName`, `RoutingKeyName` (and `BindingArguments` / `LogHeaders` for the headers exchange). Publishing goes through `RabbitMqPublisher.PublishAsync`.
+- Declare queues with `durable: true`. RabbitMQ 4.x (the image Aspire pulls) closes the channel with `541 INTERNAL_ERROR - Feature transient_nonexcl_queues is deprecated` for transient non-exclusive queues. The app host `WaitFor`s the broker before starting the client and service apps.
 - In tests, NSubstitute needs explicit `Arg.Is(...)` for every `bool` argument once any `bool` uses `Arg.Any<bool>()`.

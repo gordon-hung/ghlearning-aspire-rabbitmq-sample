@@ -52,7 +52,7 @@ public class RabbitMqConsumerBackgroundServiceTests
 		await DeliverAsync(consumer, exchange, routingKey, "hello");
 		await service.StopAsync(CancellationToken.None);
 
-		await _channel.Received(1).QueueDeclareAsync(queue, Arg.Is(false), Arg.Is(false), Arg.Is(false), Arg.Any<IDictionary<string, object?>?>(), Arg.Any<bool>(), Arg.Any<bool>(), Arg.Any<CancellationToken>());
+		await _channel.Received(1).QueueDeclareAsync(queue, Arg.Is(true), Arg.Is(false), Arg.Is(false), Arg.Any<IDictionary<string, object?>?>(), Arg.Any<bool>(), Arg.Any<bool>(), Arg.Any<CancellationToken>());
 		await _channel.Received(1).QueueBindAsync(queue, exchange, routingKey, null, Arg.Any<bool>(), Arg.Any<CancellationToken>());
 		await _channel.Received(1).BasicConsumeAsync(queue, Arg.Is(true), Arg.Any<string>(), Arg.Any<bool>(), Arg.Any<bool>(), Arg.Any<IDictionary<string, object?>?>(), Arg.Any<IAsyncBasicConsumer>(), Arg.Any<CancellationToken>());
 		Assert.Contains(_channel.ReceivedCalls(), c => c.GetMethodInfo().Name == nameof(IChannel.CloseAsync));

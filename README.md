@@ -1,4 +1,4 @@
-# ghlearning-aspire-rabbitmq-sample
+﻿# ghlearning-aspire-rabbitmq-sample
 
 [![.NET](https://github.com/gordon-hung/ghlearning-aspire-rabbitmq-sample/actions/workflows/dotnet.yml/badge.svg)](https://github.com/gordon-hung/ghlearning-aspire-rabbitmq-sample/actions/workflows/dotnet.yml) [![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/gordon-hung/ghlearning-aspire-rabbitmq-sample) [![codecov](https://codecov.io/gh/gordon-hung/ghlearning-aspire-rabbitmq-sample/graph/badge.svg)](https://codecov.io/gh/gordon-hung/ghlearning-aspire-rabbitmq-sample)
 
@@ -31,7 +31,7 @@ The body of each request is a JSON string. Every consumer logs the message as JS
 | `Aspire.RabbitMQSample.AppHost` | Aspire app host. Adds the `RabbitMQConnection` broker and both services with `AddDotnetProject`. The `username`, `password` and `token` parameters come from `appsettings.json` (local development values). |
 | `Aspire.RabbitMQSample.ServiceDefaults` | Shared Aspire defaults: OpenTelemetry, health checks, service discovery and resilience. |
 | `Aspire.RabbitMQSample.ClientApp` | Web API that publishes through `RabbitMqPublisher` on a short-lived channel. |
-| `Aspire.RabbitMQSample.ServiceApp` | Consumer background services; each derives from `RabbitMqConsumerBackgroundService` and only declares its exchange, queue, routing key and binding arguments. |
+| `Aspire.RabbitMQSample.ServiceApp` | Consumer background services; each derives from `RabbitMqConsumerBackgroundService` and only declares its exchange, queue, routing key and binding arguments. Queues are declared durable: RabbitMQ 4.x rejects transient non-exclusive queues. |
 | `Aspire.RabbitMQSample.ClientApp.UnitTest` / `ServiceApp.UnitTest` | Unit tests with substituted `IConnection` and `IChannel`. No RabbitMQ server is needed. |
 
 ## Getting started

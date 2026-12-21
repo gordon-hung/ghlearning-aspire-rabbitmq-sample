@@ -1,4 +1,4 @@
-# ghlearning-aspire-rabbitmq-sample
+﻿# ghlearning-aspire-rabbitmq-sample
 
 [![.NET](https://github.com/gordon-hung/ghlearning-aspire-rabbitmq-sample/actions/workflows/dotnet.yml/badge.svg)](https://github.com/gordon-hung/ghlearning-aspire-rabbitmq-sample/actions/workflows/dotnet.yml) [![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/gordon-hung/ghlearning-aspire-rabbitmq-sample) [![codecov](https://codecov.io/gh/gordon-hung/ghlearning-aspire-rabbitmq-sample/graph/badge.svg)](https://codecov.io/gh/gordon-hung/ghlearning-aspire-rabbitmq-sample)
 
@@ -31,7 +31,7 @@
 | `Aspire.RabbitMQSample.AppHost` | Aspire app host。加入 `RabbitMQConnection` broker，並以 `AddDotnetProject` 加入兩個服務。`username`、`password`、`token` 參數來自 `appsettings.json`（本機開發用值）。 |
 | `Aspire.RabbitMQSample.ServiceDefaults` | 共用的 Aspire 預設：OpenTelemetry、健康檢查、服務探索與韌性。 |
 | `Aspire.RabbitMQSample.ClientApp` | 透過 `RabbitMqPublisher` 以短暫 channel 發佈訊息的 Web API。 |
-| `Aspire.RabbitMQSample.ServiceApp` | Consumer 背景服務；皆繼承 `RabbitMqConsumerBackgroundService`，只需宣告 exchange、佇列、routing key 與綁定參數。 |
+| `Aspire.RabbitMQSample.ServiceApp` | Consumer 背景服務；皆繼承 `RabbitMqConsumerBackgroundService`，只需宣告 exchange、佇列、routing key 與綁定參數。佇列宣告為 durable：RabbitMQ 4.x 不再允許 transient 的非 exclusive 佇列。 |
 | `Aspire.RabbitMQSample.ClientApp.UnitTest` / `ServiceApp.UnitTest` | 以模擬的 `IConnection`、`IChannel` 進行單元測試，不需要 RabbitMQ 伺服器。 |
 
 ## 開始使用

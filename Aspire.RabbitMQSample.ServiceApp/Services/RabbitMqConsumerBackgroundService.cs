@@ -33,9 +33,11 @@ public abstract class RabbitMqConsumerBackgroundService(
 		var channel = await connection.CreateChannelAsync(cancellationToken: stoppingToken).ConfigureAwait(false);
 		try
 		{
+			// RabbitMQ 4.x rejects transient (non-durable) non-exclusive queues, and the direct queue is shared
+			// by two consumers so it cannot be exclusive: declare the queues as durable.
 			_ = await channel.QueueDeclareAsync(
 				queue: QueueName,
-				durable: false,
+				durable: true,
 				exclusive: false,
 				autoDelete: false,
 				cancellationToken: stoppingToken).ConfigureAwait(false);

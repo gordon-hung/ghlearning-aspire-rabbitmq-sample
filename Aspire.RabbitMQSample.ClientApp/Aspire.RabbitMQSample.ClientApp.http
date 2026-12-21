@@ -1,6 +1,53 @@
-@Aspire.RabbitMQSample.ClientApp_HostAddress = http://localhost:5023
+@HostAddress = http://localhost:5023
 
-GET {{Aspire.RabbitMQSample.ClientApp_HostAddress}}/weatherforecast/
+### POST /direct/first
+POST {{HostAddress}}/direct/first
+Content-Type: application/json
+
+"direct-first"
+
+### POST /direct/second
+POST {{HostAddress}}/direct/second
+Content-Type: application/json
+
+"direct-second"
+
+### POST /fanout
+POST {{HostAddress}}/fanout
+Content-Type: application/json
+
+"fanout"
+
+### POST /topic/first
+POST {{HostAddress}}/topic/first
+Content-Type: application/json
+
+"topic-first"
+
+### POST /topic/second
+POST {{HostAddress}}/topic/second
+Content-Type: application/json
+
+"topic-second"
+
+### POST /topic/other
+POST {{HostAddress}}/topic/other
+Content-Type: application/json
+
+"topic-other"
+
+### POST /headers/all
+POST {{HostAddress}}/headers/all
+Content-Type: application/json
+
+"headers-all"
+
+### POST /headers/any
+POST {{HostAddress}}/headers/any
+Content-Type: application/json
+
+"headers-any"
+
+### Host information
+GET {{HostAddress}}/info
 Accept: application/json
-
-###

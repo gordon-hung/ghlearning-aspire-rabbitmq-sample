@@ -1,4 +1,3 @@
-﻿using Microsoft.AspNetCore.DataProtection;
 
 var builder = DistributedApplication.CreateBuilder(args);
 
@@ -8,13 +7,13 @@ var token = builder.AddParameter("token", secret: true);
 
 var rabbitMQConnection = builder.AddRabbitMQ("RabbitMQConnection", username, password).WithManagementPlugin(port: 15672);
 
-builder.AddProject<Projects.Aspire_RabbitMQSample_ClientApp>("aspire-rabbitmqsample-clientapp")
+builder.AddDotnetProject("aspire-rabbitmqsample-clientapp", "../Aspire.RabbitMQSample.ClientApp/Aspire.RabbitMQSample.ClientApp.csproj")
 	.WithReference(rabbitMQConnection)
 	.WithEnvironment("RABBITMQ_USERNAME", username)
 	.WithEnvironment("RABBITMQ_PASSWORD", password)
 	.WithEnvironment("RABBITMQ_TOKEN", token);
 
-builder.AddProject<Projects.Aspire_RabbitMQSample_ServiceApp>("aspire-rabbitmqsample-serviceapp")
+builder.AddDotnetProject("aspire-rabbitmqsample-serviceapp", "../Aspire.RabbitMQSample.ServiceApp/Aspire.RabbitMQSample.ServiceApp.csproj")
 	.WithReference(rabbitMQConnection)
 	.WithEnvironment("RABBITMQ_USERNAME", username)
 	.WithEnvironment("RABBITMQ_PASSWORD", password)

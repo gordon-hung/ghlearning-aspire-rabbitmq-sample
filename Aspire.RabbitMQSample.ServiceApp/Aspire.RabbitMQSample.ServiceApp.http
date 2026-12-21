@@ -1,6 +1,5 @@
-@Aspire.RabbitMQSample.ServiceApp_HostAddress = http://localhost:5189
+@HostAddress = http://localhost:5189
 
-GET {{Aspire.RabbitMQSample.ServiceApp_HostAddress}}/weatherforecast/
+### Host information
+GET {{HostAddress}}/info
 Accept: application/json
-
-###
